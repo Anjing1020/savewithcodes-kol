@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SaveWithCodes</title>
+<meta name="description" content="SaveWithCodes is a clean deal-picking board for bloggers and KOLs: CC deals, promo codes and price drops from Amazon, Walmart, Target, Best Buy and other stores across six countries, with plain retailer links and no commission. Each deal card shows the product image, star rating, price box, code, start and end dates and notes, with Copy Deal, code and feedback buttons, grouped by day with a doc list and CSV download. It also has a link cleaner that strips affiliate tags and tracking.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 34 26%27%3E%3Cpath d=%27M3 2h28a2 2 0 0 1 2 2v5a4 4 0 0 0 0 8v5a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-5a4 4 0 0 0 0-8V4a2 2 0 0 1 2-2z%27 fill=%27%23c8371e%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, trustworthy, quick — a tool creators open every morning.
+   IDEA: a daily deal sheet; each deal is a card holding everything a creator needs to post it.
+   PICTURE: the live deal grid itself, at the top under a modest title.
+   COLOUR and TYPE: stone ground, white cards, black ink, brick red for prices and codes; Schibsted Grotesk.
+   LAYOUT: slim header, filters, toolbar and day tabs, three-up card grid; link cleaner and notes below. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--pan:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#ece8e2);--mut:light-dark(#655f58,#a39c93);--acc:light-dark(#c8371e,#ff6a4d);--line:light-dark(#d4cec6,#3a3530);--soft:light-dark(#f4f2ef,#2a2622);--star:#f5b301}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--pan);cursor:pointer;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;color:var(--ink)}
+.logo b{color:var(--acc)}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--mut);font-weight:500}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#deals" aria-label="SaveWithCodes home">
+    <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M3 2h28a2 2 0 0 1 2 2v5a4 4 0 0 0 0 8v5a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-5a4 4 0 0 0 0-8V4a2 2 0 0 1 2-2z" fill="var(--acc)"/><path d="M22 5v16" stroke="#fff" stroke-width="1.6" stroke-dasharray="2.5 2.5"/><path d="M8 17l7-8M8.5 10.5h.1M14.5 15.5h.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <span>SaveWith<b>Codes</b></span></a>
+  <nav class="nav"><a href="#deals">Deals</a><a href="#clean">Link cleaner</a><a href="#creators">For creators</a></nav>
+</div></header>
+
+<style>
+.hero{padding-bottom:12px}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;max-width:15ch}
+.hero p{max-width:62ch;color:var(--mut);margin:14px 0 0;font-size:17px}
+</style>
+<section class="band hero" id="deals"><div class="wrap">
+  <h1>Deals worth posting. Links with nothing attached.</h1>
+  <p>Every deal links straight to the retailer. We take no commission from Amazon, Walmart or any other store — pick what fits your audience and post it your way.</p>
+</div></section>
+
+<style>
+.board{padding-top:8px}
+.rail{display:grid;gap:10px;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut);font-weight:600;width:72px;flex:none}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:500;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 10px}
+.bar .btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cnt{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px dashed var(--line);border-radius:10px;font-weight:600;white-space:nowrap}
+.cnt b{color:var(--acc);margin:0 4px}
+.bar select,.bar input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--pan);padding:0 12px;font-size:16px}
+.bar .sp{flex:1}
+.bar input{width:min(300px,100%)}
+.tog{display:flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--acc)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.tabs button{min-height:48px;border:0;border-left:1px solid var(--line);background:transparent;cursor:pointer;font-weight:500;color:var(--mut);padding:6px}
+.tabs button:first-child{border-left:0}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:800;box-shadow:inset 0 -3px 0 var(--acc)}
+@media(max-width:700px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button:nth-child(3){border-left:0}.tabs button:nth-child(n+3){border-top:1px solid var(--line)}.bar .sp{display:none}.bar input{width:100%}.lbl{width:100%}}
+</style>
+<section class="band board"><div class="wrap">
+  <div class="rail">
+    <div class="row" role="group" aria-label="Country"><span class="lbl">Country</span><span class="row" id="fCountry"></span></div>
+    <div class="row" role="group" aria-label="Store"><span class="lbl">Store</span><span class="row" id="fStore"></span></div>
+  </div>
+  <div class="bar">
+    <button class="btn" id="docBtn" aria-pressed="false">Doc list</button>
+    <button class="btn" id="dlBtn">Download</button>
+    <span class="cnt" id="cnt"></span>
+    <select id="fType" aria-label="Deal type"><option value="ALL">All deal types</option><option value="CC">CC deals</option><option value="CODE">Promo codes</option><option value="DROP">Price drops</option></select>
+    <select id="fSort" aria-label="Sort"><option value="new">Newest</option><option value="off">Biggest discount</option><option value="low">Lowest price</option><option value="end">Ending soon</option><option value="rate">Most ratings</option></select>
+    <span class="sp"></span>
+    <input id="q" type="search" placeholder="Search title, code, ASIN" aria-label="Search">
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="view"></div>
+  <p style="font-size:13px;color:var(--mut);margin-top:14px">Sample deals for layout — the live site reads them from your deal sheet.</p>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.cp{position:relative;background:var(--pan);border-radius:16px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgb(0 0 0/.45);animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.badge{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600;padding:3px 9px;border-radius:7px;background:color-mix(in srgb,var(--acc) 12%,var(--pan));color:var(--acc);z-index:1}
+.badge.drop{background:var(--soft);color:var(--ink)}
+.where{position:absolute;top:12px;right:12px;font-size:13px;font-weight:600;color:var(--mut);background:var(--pan);padding:3px 8px;border-radius:7px;z-index:1}
+.img{height:250px;display:grid;place-items:center;border-radius:12px;overflow:hidden}
+.img img{max-width:100%;max-height:250px;object-fit:contain}
+.ph{width:100%;height:100%;background:var(--soft);display:grid;place-items:center;border-radius:12px}
+.rate{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;color:var(--mut)}
+.stars{position:relative;display:inline-block;width:120px;height:22px;flex:none}
+.stars svg{position:absolute;inset:0}
+.stars .on{position:absolute;inset:0;overflow:hidden}
+.pbox{display:flex;justify-content:center;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.pbox b{font-size:30px;font-weight:800;color:var(--acc);white-space:nowrap}
+.pbox s{color:var(--mut);font-weight:700;font-size:18px;white-space:nowrap}
+.num{font-weight:800}
+.cp h3{font-size:17px;font-weight:800;line-height:1.3;margin-top:-6px}
+.lines{font-size:15px;line-height:1.5}
+.lines p{margin:0}
+.lines a{color:var(--acc);overflow-wrap:anywhere}
+.lines .red{color:var(--acc)}
+.acts{margin-top:auto;padding-top:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.acts button{min-height:44px;border-radius:10px;cursor:pointer;font-weight:600;padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a-code{border:1.5px solid var(--acc);color:var(--acc);background:transparent;letter-spacing:.03em}
+.a-copy{border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.a-cc{border:1px solid var(--acc);background:var(--acc);color:#fff}
+.a-fb{border:1px solid var(--line);background:var(--pan)}
+.a-code:hover,.a-fb:hover{border-color:var(--ink)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--mut);background:var(--pan);border-radius:14px}
+.doc{background:var(--pan);border-radius:14px;border:1px solid var(--line)}
+.doc header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.doc pre{margin:0;padding:16px;white-space:pre-wrap;font:15px/1.55 "Schibsted Grotesk",system-ui,sans-serif;max-height:70vh;overflow:auto}
+</style>
+
+<style>
+.clean{background:var(--ink);color:var(--bg)}
+.clean .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+.clean h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+.clean p{opacity:.8;margin:12px 0 0;max-width:46ch}
+.cbox{display:grid;gap:10px}
+.cbox textarea{min-height:92px;border-radius:12px;border:0;padding:12px 14px;background:color-mix(in srgb,var(--bg) 12%,transparent);color:var(--bg);font-size:16px;resize:vertical}
+.cbox textarea::placeholder{color:color-mix(in srgb,var(--bg) 55%,transparent)}
+.out{border-radius:12px;background:var(--bg);color:var(--ink);padding:14px;display:grid;gap:10px}
+.out code{font-size:15px;font-weight:600}
+.rm{display:flex;flex-wrap:wrap;gap:6px}.rm s{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--mut)}
+@media(max-width:800px){.clean .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band clean" id="clean"><div class="wrap">
+  <div><h2>Link cleaner</h2>
+  <p>Paste any product link — from a creator, a newsletter or your own history. It strips affiliate tags and tracking, and turns Amazon and Walmart links into short canonical ones.</p></div>
+  <div class="cbox">
+    <textarea id="raw" aria-label="Link to clean" placeholder="https://www.amazon.com/Some-Product/dp/B0EXAMPLE1/ref=sr_1_3?tag=someone-20&amp;psc=1"></textarea>
+    <div class="out" id="out"><span style="color:var(--mut)">The clean link appears here.</span></div>
+  </div>
+</div></section>
+
+<style>
+.cr .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cr h2{grid-column:1/-1;font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:8px}
+.card{background:var(--pan);border-radius:14px;padding:20px;border:1px solid var(--line)}
+.card h3{font-size:19px;margin-bottom:8px}.card p{margin:0;color:var(--mut)}
+@media(max-width:800px){.cr .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<section class="band cr" id="creators"><div class="wrap">
+  <h2>Built for people who post deals</h2>
+  <div class="card"><h3>No commission, no tags</h3><p>We don't earn anything from Amazon, Walmart or any other store. Links point to the product page and nothing else, so you can post them as they are or add your own.</p></div>
+  <div class="card"><h3>Copy, paste, post</h3><p>Copy Deal gives you the title, code, price, link and dates in one block. Doc list puts a whole day's deals on one page, and Download saves them as a spreadsheet.</p></div>
+  <div class="card"><h3>Every store, every market</h3><p>Amazon, Walmart, Target, Best Buy and more, across the US, Canada, UK, Germany, Japan and Australia — priced in local currency, with local end times.</p></div>
+</div></section>
+<footer class="band"><div class="wrap"><span>© <span id="yr"></span> savewithcodes.store — independent deal finder. Prices and codes change often; check the store before posting.</span><span>Not affiliated with any retailer.</span></div></footer>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:40;display:none;place-items:center;padding:16px}
+.scrim.on{display:grid}
+.dlg{background:var(--bg);border-radius:16px;padding:20px;width:min(440px,100%);display:grid;gap:12px;max-height:90vh;overflow:auto}
+.dlg h2{font-size:22px}.dlg p{margin:0;color:var(--mut);font-size:14px}
+.opts{display:grid;gap:6px}
+.opts label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--pan);cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:var(--acc)}
+.dlg textarea{min-height:80px;border-radius:10px;border:1px solid var(--line);background:var(--pan);padding:10px 12px;font-size:16px;resize:vertical}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;opacity:0;transition:.2s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="scrim" id="fb"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="fbT">
+  <h2 id="fbT">Report a problem</h2><p id="fbD"></p>
+  <div class="opts" id="fbO"></div>
+  <textarea id="fbN" placeholder="Anything else? (optional)" aria-label="Details"></textarea>
+  <div class="row"><a class="btn pri" id="fbSend" href="#" style="flex:1">Send by email</a><button class="btn" id="fbX">Cancel</button></div>
+  <p>Or email <b id="fbM"></b></p>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// ===== Settings =====
+const FEEDBACK_EMAIL="hello@savewithcodes.store";  // where the feedback button sends reports
+const FEEDBACK_FORM="";                             // optional: a Google Form link; used instead of email when set
+
+const C={US:{n:"United States",cur:"USD",loc:"en-US",tz:"PST"},CA:{n:"Canada",cur:"CAD",loc:"en-CA",tz:"EST"},UK:{n:"United Kingdom",cur:"GBP",loc:"en-GB",tz:"GMT"},DE:{n:"Germany",cur:"EUR",loc:"de-DE",tz:"CET"},JP:{n:"Japan",cur:"JPY",loc:"ja-JP",tz:"JST"},AU:{n:"Australia",cur:"AUD",loc:"en-AU",tz:"AEDT"}};
+// Sample data: [daysAgo, type CC|CODE|DROP, store, country, category, title, price, regular, code, codeForAll, runsDays, rating, ratings, pcs, url, image]
+const RAW=[
+[0,"CC","Amazon","US","Fashion","Men's Fleece Lined Winter Joggers with Zip Pockets",19.99,38.99,"FLEECE49",1,2,4.4,428,500,"https://www.amazon.com/dp/B0SAMPLE01",""],
+[0,"CC","Amazon","US","Fashion","Women's Stretch Dress Pants for Work with 5 Pockets",19.49,38.99,"WORK50OFF",1,6,4.1,2019,500,"https://www.amazon.com/dp/B0SAMPLE02",""],
+[0,"CODE","Amazon","US","Kitchen","Stainless 7-qt Air Fryer with Viewing Window",59.99,129.99,"AIRFRY35",1,3,4.6,8712,0,"https://www.amazon.com/dp/B0SAMPLE03",""],
+[0,"DROP","Walmart","US","Home","Cordless Stick Vacuum, 40-min Runtime",89,199,"",0,5,4.3,1288,0,"https://www.walmart.com/ip/5550001",""],
+[0,"CC","Amazon","UK","Home","Electric Heated Throw, 160 x 130 cm",24.99,64.99,"THROW60",1,4,4.5,3307,300,"https://www.amazon.co.uk/dp/B0SAMPLE04",""],
+[0,"DROP","Best Buy","US","Electronics","Noise-Cancelling Over-Ear Headphones",149.99,329.99,"",0,1,4.7,15620,0,"https://www.bestbuy.com/site/5550003.p",""],
+[0,"CODE","Amazon","JP","Beauty","Facial Steamer with Timer",3980,7980,"STEAM50",1,3,4.2,912,0,"https://www.amazon.co.jp/dp/B0SAMPLE05",""],
+[1,"CC","Amazon","US","Fashion","Men's Golf Pants, Stretch Quick-Dry Work Trousers",14.99,34.99,"GOLF57",1,4,4.3,2663,500,"https://www.amazon.com/dp/B0SAMPLE06",""],
+[1,"CC","Amazon","CA","Kitchen","Glass Meal-Prep Containers, Set of 10",19.99,49.99,"PREP60",1,5,4.6,5120,200,"https://www.amazon.ca/dp/B0SAMPLE07",""],
+[1,"DROP","Target","US","Toys","Wooden Play Kitchen Set, 32 Pieces",44.99,89.99,"",0,2,4.8,734,0,"https://www.target.com/p/-/A-5550002",""],
+[1,"CODE","Amazon","DE","Kitchen","Siebträger-Espressomaschine, 15 bar",129.99,219.99,"ESPRESSO40",1,6,4.4,2210,0,"https://www.amazon.de/dp/B0SAMPLE08",""],
+[1,"DROP","MediaMarkt","DE","Electronics","Saugroboter mit Wischfunktion",199,449,"",0,5,4.1,388,0,"https://www.mediamarkt.de/de/product/_5550008.html",""],
+[2,"CC","Amazon","US","Beauty","Ionic Hair Dryer with Diffuser",24.49,69.99,"DRYER65",1,3,4.5,6401,400,"https://www.amazon.com/dp/B0SAMPLE09",""],
+[2,"CODE","eBay","US","Electronics","Refurbished 11-inch Tablet, 128 GB",179,329,"SAVE15NOW",0,4,4.2,1077,0,"https://www.ebay.com/itm/5550005",""],
+[2,"DROP","Walmart","CA","Toys","Magnetic Building Tiles, 100 Pieces",39.97,79.97,"",0,3,4.7,2952,0,"https://www.walmart.ca/en/ip/5550006",""],
+[2,"CC","Amazon","AU","Outdoor","Insulated 1.2 L Water Bottle",17.95,44.95,"BOTTLE60",1,5,4.6,1830,300,"https://www.amazon.com.au/dp/B0SAMPLE10",""],
+[3,"CC","Amazon","US","Home","Linen-Blend Bed Sheet Set, Queen",29.74,59.99,"SHEETS50",1,4,4.4,9021,500,"https://www.amazon.com/dp/B0SAMPLE11",""],
+[3,"DROP","Costco","US","Outdoor","8-Person Instant Cabin Tent",119.99,169.99,"",0,9,4.6,4410,0,"https://www.costco.com/.product.5550004.html",""],
+[3,"DROP","Argos","UK","Electronics","Smart Video Doorbell, 1080p",49.99,99.99,"",0,2,4.0,622,0,"https://www.argos.co.uk/product/5550007",""],
+[3,"CODE","Rakuten","JP","Home","Down Comforter, Single Size",8800,19800,"WINTER2000",1,8,4.5,1204,0,"https://item.rakuten.co.jp/sample-shop/5550009/",""]];
+const pad=n=>String(n).padStart(2,"0"),ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dayOf=k=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-k);return d};
+const D=RAW.map((r,i)=>{const s=dayOf(r[0]),e=new Date(s);e.setDate(e.getDate()+r[10]);
+  const id=(r[14].match(/\/dp\/([A-Z0-9]{10})/)||[])[1]||(r[14].match(/(\d{6,})/)||[])[1]||"";
+  return{i,day:ymd(s),type:r[1],st:r[2],cc:r[3],cat:r[4],t:r[5],now:r[6],was:r[7],code:r[8],all:!!r[9],start:ymd(s)+" 00:00",end:ymd(e)+" 23:59",endT:+e,rate:r[11],n:r[12],pcs:r[13],url:r[14],img:r[15],id,off:Math.round((1-r[6]/r[7])*100)}});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=(v,cc)=>new Intl.NumberFormat(C[cc].loc,{style:"currency",currency:C[cc].cur,maximumFractionDigits:C[cc].cur==="JPY"?0:2}).format(v);
+const plain=(v,cc)=>C[cc].cur==="USD"?v.toFixed(2):money(v,cc);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const days=[...new Set(D.map(d=>d.day))].sort().reverse().slice(0,4);
+const S=Object.assign({cc:"ALL",st:"ALL",type:"ALL",sort:"new",q:""},store.get("swc-f2",{}),{day:days[0],doc:false});
+const ord=n=>n+(n%10===1&&n!==11?"st":n%10===2&&n!==12?"nd":n%10===3&&n!==13?"rd":"th");
+const dayLabel=s=>{const d=new Date(s+"T00:00");return `Deals of ${d.toLocaleString("en-US",{month:"short"})} ${ord(d.getDate())}`};
+const ICO={Kitchen:'<path d="M14 18h36v26a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z" fill="var(--acc)"/><path d="M10 18h44" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><path d="M24 10v4M32 8v6M40 10v4" stroke="var(--mut)" stroke-width="3" stroke-linecap="round"/>',
+Home:'<path d="M10 30L32 12l22 18v20H10z" fill="var(--acc)"/><path d="M26 50V36h12v14" fill="var(--pan)"/><path d="M6 32L32 10l26 22" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/>',
+Electronics:'<rect x="10" y="14" width="44" height="30" rx="4" fill="var(--ink)"/><rect x="14" y="18" width="36" height="22" rx="2" fill="var(--acc)"/><path d="M24 50h16" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>',
+Fashion:'<path d="M22 10l10 6 10-6 12 10-6 8-4-2v26H20V26l-4 2-6-8z" fill="var(--acc)"/><path d="M28 13l4 9 4-9" stroke="var(--ink)" stroke-width="3" fill="none"/>',
+Beauty:'<rect x="24" y="22" width="16" height="30" rx="3" fill="var(--acc)"/><rect x="27" y="10" width="10" height="12" rx="2" fill="var(--ink)"/><path d="M24 34h16" stroke="var(--pan)" stroke-width="3"/>',
+Toys:'<rect x="10" y="30" width="20" height="20" rx="3" fill="var(--acc)"/><rect x="34" y="30" width="20" height="20" rx="3" fill="var(--ink)"/><rect x="22" y="10" width="20" height="20" rx="3" fill="var(--mut)"/>',
+Outdoor:'<path d="M32 10L8 50h48z" fill="var(--acc)"/><path d="M32 10l-8 40h16z" fill="var(--ink)"/>'};
+const ph=cat=>`<div class="ph"><svg width="110" height="110" viewBox="0 0 64 64" aria-hidden="true">${ICO[cat]||""}</svg></div>`;
+const STAR="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z";
+const starRow=f=>`<svg viewBox="0 0 120 22" width="120" height="22">${[0,1,2,3,4].map(k=>`<path transform="translate(${k*24} -1)" d="${STAR}" fill="${f}"/>`).join("")}</svg>`;
+const stars=r=>`<span class="stars" role="img" aria-label="${r} out of 5 stars">${starRow("var(--line)")}<span class="on" style="width:${r/5*100}%">${starRow("var(--star)")}</span></span>`;
+const label={CC:"CC Deal",CODE:"Promo code",DROP:"Price drop"};
+const flame='<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0c1 3 5 4.5 5 8.5A5 5 0 0 1 1 8.5C1 6 2.6 4.8 3.5 3.5 4 5 5 5.5 5.5 5.5 5.5 3.5 5.2 1.8 6 0z" fill="currentColor"/></svg>';
+const title=d=>(d.type==="CC"?`CC DEAL ${d.off}% off `:`${d.off}% off `)+d.t;
+const codeLine=d=>d.code?`${d.off}% off Code: ${d.code}${d.all?" (code works for all)":""}`:`${d.off}% off — no code needed`;
+const priceLine=d=>`${plain(d.now,d.cc)} (Reg.${plain(d.was,d.cc)})`;
+const tz=d=>C[d.cc].tz;
+const dealText=d=>[title(d),codeLine(d),priceLine(d),d.url,`End Date: ${d.end} ${tz(d)}`].join("\n");
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1600)};
+const copy=async(txt,m)=>{try{await navigator.clipboard.writeText(txt);toast(m)}catch(e){toast("Copy blocked — select and copy manually")}};
+
+const chips=(el,list,key)=>{$(el).innerHTML=list.map(([v,l])=>`<button class="chip" data-k="${key}" data-v="${esc(v)}" aria-pressed="${S[key]===v}">${esc(l)}</button>`).join("")};
+const ccs=[...new Set(D.map(d=>d.cc))],sts=[...new Set(D.map(d=>d.st))];
+let L=[];
+function list(){const q=S.q.toLowerCase().trim();
+  const base=D.filter(d=>d.day===S.day&&(S.cc==="ALL"||d.cc===S.cc)&&(S.st==="ALL"||d.st===S.st));
+  const out=base.filter(d=>(S.type==="ALL"||d.type===S.type)&&(!q||(d.t+" "+d.st+" "+d.code+" "+d.id+" "+d.cat).toLowerCase().includes(q)));
+  out.sort({new:(a,b)=>a.i-b.i,off:(a,b)=>b.off-a.off,low:(a,b)=>a.now-b.now,end:(a,b)=>a.endT-b.endT,rate:(a,b)=>b.n-a.n}[S.sort]);
+  return{base,out}}
+function card(d,k){return `<article class="cp">
+  <span class="badge ${d.type==="DROP"?"drop":""}">${d.type==="DROP"?"":flame}${label[d.type]}</span><span class="where">${esc(d.st)} · ${d.cc}</span>
+  <div class="img">${d.img?`<img src="${esc(d.img)}" alt="${esc(d.t)}" loading="lazy" referrerpolicy="no-referrer" data-cat="${esc(d.cat)}">`:ph(d.cat)}</div>
+  <div class="rate">${stars(d.rate)}<span>${d.n.toLocaleString("en-US")} ratings</span></div>
+  <div class="pbox"><b>${money(d.now,d.cc)}</b><s>${money(d.was,d.cc)}</s></div>
+  <div class="num">#${k+1}</div>
+  <h3>${esc(title(d))}</h3>
+  <div class="lines"><p>${esc(codeLine(d))}</p><p>${esc(priceLine(d))}</p>
+   <a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.url)}</a>
+   <p>End Date: ${esc(d.end)} ${tz(d)}</p><p>Start Date: ${esc(d.start)} ${tz(d)}</p>
+   ${d.type==="CC"?`<p class="red">Note: CC ${esc(d.id)}</p>`:""}${d.pcs?`<p class="red">About ${d.pcs} PCS for promo code</p>`:""}</div>
+  <div class="acts">
+   ${d.code?`<button class="a-code" data-a="code" data-i="${d.i}" title="Copy code">${esc(d.code)}</button>`:`<button class="a-code" data-a="link" data-i="${d.i}">Copy link</button>`}
+   <button class="a-copy" data-a="deal" data-i="${d.i}">Copy Deal</button>
+   ${d.type==="CC"?`<button class="a-cc" data-a="cc" data-i="${d.i}" title="Copy note">CC ${esc(d.id)}</button>`:"<span></span>"}
+   <button class="a-fb" data-a="fb" data-i="${d.i}">Feedback</button></div></article>`}
+function draw(){
+  chips("#fCountry",[["ALL","All"],...ccs.map(c=>[c,c])],"cc");
+  const stList=sts.filter(s=>S.cc==="ALL"||D.some(d=>d.st===s&&d.cc===S.cc));
+  if(S.st!=="ALL"&&!stList.includes(S.st))S.st="ALL";
+  chips("#fStore",[["ALL","All"],...stList.map(s=>[s,s])],"st");
+  $("#tabs").innerHTML=days.map(d=>`<button role="tab" data-day="${d}" aria-selected="${S.day===d}">${dayLabel(d)}</button>`).join("");
+  $("#fType").value=S.type;$("#fSort").value=S.sort;
+  const r=list();L=r.out;
+  $("#cnt").innerHTML=`CC Deals <b>${r.base.filter(d=>d.type==="CC").length}</b> / ${r.base.length}`;
+  $("#docBtn").classList.toggle("on",S.doc);$("#docBtn").setAttribute("aria-pressed",S.doc);
+  if(!L.length){$("#view").innerHTML=`<div class="grid"><div class="empty"><b>No deals match.</b><br>Try another day, country or store.</div></div>`}
+  else if(S.doc){$("#view").innerHTML=`<div class="doc"><header><b>${dayLabel(S.day)} · ${L.length} deals</b><button class="btn pri" data-a="all">Copy all</button></header><pre>${esc(L.map((d,k)=>`#${k+1}\n`+dealText(d)).join("\n\n"))}</pre></div>`}
+  else $("#view").innerHTML=`<div class="grid">${L.map(card).join("")}</div>`;
+  const {day,doc,...keep}=S;store.set("swc-f2",keep);
+}
+document.addEventListener("error",e=>{const t=e.target;if(t.tagName==="IMG"&&t.dataset.cat!==undefined)t.outerHTML=ph(t.dataset.cat)},true);
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".chip");if(c){S[c.dataset.k]=c.dataset.v;draw();return}
+  const t=e.target.closest("[data-day]");if(t){S.day=t.dataset.day;draw();return}
+  const b=e.target.closest("[data-a]");if(!b)return;const d=D[+b.dataset.i];
+  ({code:()=>copy(d.code,`Code ${d.code} copied`),link:()=>copy(d.url,"Link copied"),deal:()=>copy(dealText(d),"Deal copied"),cc:()=>copy(`CC ${d.id}`,`CC ${d.id} copied`),fb:()=>openFb(d),
+    all:()=>copy(L.map((x,k)=>`#${k+1}\n`+dealText(x)).join("\n\n"),`${L.length} deals copied`)}[b.dataset.a]||(()=>{}))();
+});
+$("#q").value=S.q;$("#q").addEventListener("input",e=>{S.q=e.target.value;draw()});
+$("#fType").addEventListener("change",e=>{S.type=e.target.value;draw()});
+$("#fSort").addEventListener("change",e=>{S.sort=e.target.value;draw()});
+$("#docBtn").addEventListener("click",()=>{S.doc=!S.doc;draw()});
+$("#dlBtn").addEventListener("click",()=>{if(!L.length){toast("No deals to download");return}
+  const cell=v=>`"${String(v).replace(/"/g,'""')}"`,head=["#","Type","Store","Country","Title","Price","Regular","% off","Code","Code works for all","Link","Start","End","Time zone","Rating","Ratings","Note","PCS"];
+  const rows=L.map((d,k)=>[k+1,label[d.type],d.st,d.cc,title(d),d.now,d.was,d.off,d.code,d.code?(d.all?"Yes":"No"):"",d.url,d.start,d.end,tz(d),d.rate,d.n,d.type==="CC"?"CC "+d.id:"",d.pcs||""]);
+  const csv="﻿"+[head,...rows].map(r=>r.map(cell).join(",")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`savewithcodes-deals-${S.day}.csv`;document.body.appendChild(a);a.click();a.remove();toast("Download started")});
+
+const REASONS=["Code doesn't work","Price changed","Out of stock","Link is broken","Other"];let fbDeal=null;
+$("#fbO").innerHTML=REASONS.map((r,k)=>`<label><input type="radio" name="fbr" value="${esc(r)}" ${k?"":"checked"}>${esc(r)}</label>`).join("");
+$("#fbM").textContent=FEEDBACK_EMAIL;
+const fbHref=()=>{if(FEEDBACK_FORM)return FEEDBACK_FORM;const r=document.querySelector("[name=fbr]:checked").value,d=fbDeal;
+  const body=`${r}\n\n${title(d)}\n${d.url}\nCode: ${d.code||"none"}\nDeal date: ${d.day}\n\n${$("#fbN").value}`;
+  return `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(`Deal feedback: ${r} (${d.id||d.st})`)}&body=${encodeURIComponent(body)}`};
+const syncFb=()=>{$("#fbSend").href=fbHref()};
+function openFb(d){fbDeal=d;$("#fbD").textContent=title(d);$("#fbN").value="";$("#fbSend").textContent=FEEDBACK_FORM?"Open feedback form":"Send by email";if(FEEDBACK_FORM)$("#fbSend").target="_blank";syncFb();$("#fb").classList.add("on");$("#fbX").focus()}
+const closeFb=()=>$("#fb").classList.remove("on");
+$("#fbO").addEventListener("change",syncFb);$("#fbN").addEventListener("input",syncFb);
+$("#fbSend").addEventListener("click",()=>{setTimeout(()=>{closeFb();toast("Thanks — opening your email app")},50)});
+$("#fbX").addEventListener("click",closeFb);$("#fb").addEventListener("click",e=>{if(e.target.id==="fb")closeFb()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeFb()});
+
+const TRACK=/^(tag|ref|ref_|utm_.*|linkcode|linkid|ascsubtag|camp|creative|creativeasin|psc|th|smid|pd_rd_.*|pf_rd_.*|content-id|qid|sr|sprefix|crid|keywords|dib|dib_tag|_encoding|affid|aff.*|irgwc|clickid|irclickid|wmlspartner|sourceid|veh|cjevent|cjdata|ranmid|raneaid|ransiteid|subid.*|u1|fbclid|gclid|msclkid|ttclid|mc_cid|mc_eid|spm|scm|mkcid|mkrid|campid|customid|toolid|mkevt|afsrc|cid|lnm|athcpid|athpgid|athznid|clkid|adid|wl.*)$/i;
+function clean(raw){
+  let u;try{u=new URL(raw.trim().match(/https?:\/\/\S+/)?.[0]||"")}catch(e){return null}
+  const h=u.host.replace(/^www\./,""),removed=[...u.searchParams.keys()];
+  if(/^amzn\.(to|eu|asia)$|^a\.co$/.test(h))return{url:u.origin+u.pathname,removed,note:"Short Amazon links hide the product. Open it once, then paste the full link here."};
+  if(/^amazon\./.test(h)){const m=u.pathname.match(/\/(?:dp|gp\/product|gp\/aw\/d|exec\/obidos\/asin)\/([A-Z0-9]{10})/i);if(m)return{url:`https://www.${h}/dp/${m[1].toUpperCase()}`,removed:removed.concat(u.pathname.includes("/ref=")?["ref (in path)"]:[])}}
+  if(/walmart\./.test(h)){const m=u.pathname.match(/\/ip\/(?:.*\/)?(\d+)/);if(m)return{url:`https://www.${h}${h.endsWith(".ca")?"/en":""}/ip/${m[1]}`,removed}}
+  const gone=[];for(const k of [...u.searchParams.keys()])if(TRACK.test(k)){gone.push(k);u.searchParams.delete(k)}
+  u.hash="";u.pathname=u.pathname.replace(/\/ref=[^/]*$/,"");return{url:u.toString(),removed:gone};
+}
+$("#raw").addEventListener("input",e=>{const v=e.target.value,o=$("#out");if(!v.trim()){o.innerHTML=`<span style="color:var(--mut)">The clean link appears here.</span>`;return}
+  const r=clean(v);if(!r){o.innerHTML=`<span style="color:var(--acc)">That doesn't look like a link yet.</span>`;return}
+  o.innerHTML=`<code>${esc(r.url)}</code>${r.note?`<span style="font-size:13px;color:var(--acc)">${esc(r.note)}</span>`:""}<div class="rm">${r.removed.length?r.removed.map(k=>`<s>${esc(k)}</s>`).join(""):`<span style="font-size:13px;color:var(--mut)">Nothing to remove — already clean.</span>`}</div><button class="btn pri" id="cpClean">Copy clean link</button>`;
+  $("#cpClean").addEventListener("click",()=>copy(r.url,"Clean link copied"));});
+$("#yr").textContent=new Date().getFullYear();
+draw();
+}
+</script>
+</body>
+</html>
